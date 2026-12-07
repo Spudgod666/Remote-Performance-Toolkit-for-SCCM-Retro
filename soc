@@ -1,0 +1,24 @@
+#!/bin/bash
+set -e
+rail=/sys/kernel/debug/tegra_dvfs/vdd_core_offs
+current=$(sudo -n cat "$rail")
+[[ $current =~ ^-?[0-9]+$ ]] || { echo 'Invalid kernel offset'; exit 1; }
+step=$(awk -v v="$current" 'BEGIN{printf "%.0f",v/12.5}')
+case ${1:-} in
+ up) step=$((step+1));; down) step=$((step-1));; reset) step=0;; dvb) step=${2:-invalid};; '') ;; *) echo 'Usage: soc [up|down|reset|dvb -10..10]'; exit 1;;
+esac
+if [[ $# -gt 0 ]]; then
+ [[ $step =~ ^[+-]?(10|[0-9])$ ]] || { echo 'DVB range -10 to +10'; exit 1; }
+ new=$(awk -v s="$step" 'BEGIN{printf "%.0f",s*12.5}')
+ printf '%s\n' "$new" | sudo -n tee "$rail" >/dev/null
+ sleep .5
+fi
+actual=$(sudo -n cat "$rail")
+printf 'Offset: %s mV\n' "$actual"
+awk -v v="$actual" 'BEGIN{printf "DVB equivalent: %+.1f\n",v/12.5}'
+for r in /sys/class/regulator/regulator.*; do
+ if [[ $(cat "$r/name" 2>/dev/null || :) == vdd-core ]]; then
+  sudo -n cat "$r/microvolts" | awk '{printf "SoC voltage: %.1f mV\n",$1/1000}'
+ fi
+done
+if [[ $# -gt 0 && $actual != "$new" ]]; then echo 'WARNING: requested offset not retained'; exit 1; fi

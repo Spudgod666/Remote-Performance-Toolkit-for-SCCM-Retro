@@ -1,0 +1,8 @@
+[Unit]
+Description=Delayed SoC offset
+[Timer]
+OnBootSec=80s
+AccuracySec=1s
+Unit=soc-undervolt.service
+[Install]
+WantedBy=timers.target

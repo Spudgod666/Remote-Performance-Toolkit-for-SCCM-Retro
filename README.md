@@ -17,7 +17,7 @@ Installation instructions are included in the ZIP.
 
 This is an independent community project and is not affiliated with or endorsed by So-Cal Console Modding.
 
-Experimental first release. Voltage adjustments are optional and performed at your own risk.
+Experimental first release. VOLTAGE ADJUSTMENTS ARE OPTIONAL AND PERFORMED AT YOUR OWN RISK.
 
 CREDITS & ACKNOWLEDGMENTS
 

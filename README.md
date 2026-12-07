@@ -1,4 +1,4 @@
-Remote Performance Toolkit for SCCM Retro v1.0
+Remote Performance Toolkit for SCCM Retro
 
 An unofficial companion toolkit that allows you to remotely monitor your Nintendo Switch's hardware performance and optionally adjust SoC voltage directly from your Android phone.
 

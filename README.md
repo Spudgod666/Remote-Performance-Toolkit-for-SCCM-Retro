@@ -21,12 +21,12 @@ Experimental first release. Voltage adjustments are optional and performed at yo
 
 CREDITS & ACKNOWLEDGMENTS
 
-- Spudgod666 — Project creator, development, hardware testing and maintenance.
-- So-Cal Console Modding (SCCM) — SCCM Retro Linux and its underlying performance and voltage management features.
-- Switchroot Team — Linux support for Nintendo Switch.
-- NVIDIA — Tegra platform and TegraStats utility.
-- Termux Team — Android terminal environment and Termux:Widget integration.
-- Linux and open-source community — Underlying system utilities and hardware interfaces.
+- <u>Spudgod666</u> — Project creator, development, hardware testing and maintenance.
+- <u>So-Cal Console Modding (SCCM)</u> — SCCM Retro Linux and its underlying performance and voltage management features.
+- <u>Switchroot Team</u> — Linux support for Nintendo Switch.
+- <u>NVIDIA</u> — Tegra platform and TegraStats utility.
+- <u>Termux Team</u> — Android terminal environment and Termux:Widget integration.
+- <u>Linux and Open-Source Community</u> — Underlying system utilities and hardware interfaces.
 
 Developed with AI-assisted programming and tested on Nintendo Switch OLED (Tegra X1+ / Mariko).
 
